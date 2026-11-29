@@ -1,0 +1,103 @@
+/* =====================================================================
+   視覺主題：所有顏色、圓角、陰影都在這裏（改主色只需改 --brand-*）
+   ===================================================================== */
+:root {
+  --font-sans: 'Noto Sans TC Variable', system-ui, -apple-system, 'PingFang HK', 'Microsoft JhengHei',
+    sans-serif;
+
+  /* 主色：深青綠 */
+  --brand-900: #0f3d3a;
+  --brand-800: #165049;
+  --brand-700: #1d625d;
+  --brand-600: #24736d;
+  --brand-500: #2f8a83;
+  --brand-300: #8cc3bd;
+  --brand-200: #c3dfdb;
+  --brand-100: #deeeeb;
+  --brand-50: #eef6f5;
+
+  /* 版面 */
+  --bg: #f3f8f7;
+  --bg-sidebar: #eaf3f1;
+  --surface: #ffffff;
+  --surface-tint: #f8fbfb;
+  --surface-sunken: #eef4f3;
+  --border: #d5e3e0;
+  --border-strong: #b9cfcb;
+
+  /* 文字 */
+  --text: #182826;
+  --text-soft: #3b4f4c;
+  --muted: #607370;
+  --eyebrow: var(--brand-600);
+
+  /* 用途 */
+  --primary: var(--brand-700);
+  --primary-hover: var(--brand-800);
+  --primary-text: #ffffff;
+  --primary-soft: var(--brand-50);
+  --primary-soft-border: var(--brand-200);
+  --accent-bar: var(--brand-700);
+  --link: var(--brand-700);
+
+  --danger: #b3261e;
+  --danger-soft: #fdecea;
+  --ok: #1e7b3a;
+  --ok-soft: #e7f5ec;
+  --warn: #8a5a00;
+  --warn-soft: #fdf3df;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgb(15 61 58 / 0.06);
+  --shadow-md: 0 1px 2px rgb(15 61 58 / 0.05), 0 8px 24px rgb(15 61 58 / 0.06);
+  --focus-ring: 0 0 0 3px rgb(47 138 131 / 0.35);
+
+  color-scheme: light;
+}
+
+/* 深色模式（跟隨裝置設定） */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1615;
+    --bg-sidebar: #121d1c;
+    --surface: #172221;
+    --surface-tint: #1a2726;
+    --surface-sunken: #13201f;
+    --border: #2a3b39;
+    --border-strong: #3a4f4c;
+
+    --text: #e5efed;
+    --text-soft: #c5d4d1;
+    --muted: #93a8a4;
+    --eyebrow: #8cc3bd;
+
+    --primary: #5fb8af;
+    --primary-hover: #7cc8c0;
+    --primary-text: #062421;
+    --primary-soft: #1a302e;
+    --primary-soft-border: #2c4a47;
+    --accent-bar: #5fb8af;
+    --link: #7cc8c0;
+
+    --danger: #f2a49d;
+    --danger-soft: #3a1c1a;
+    --ok: #7fd39a;
+    --ok-soft: #173023;
+    --warn: #e8b85c;
+    --warn-soft: #33270f;
+
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+    --focus-ring: 0 0 0 3px rgb(95 184 175 / 0.45);
+
+    color-scheme: dark;
+  }
+}
+
+/* 字體大小（頁首「字體 A A A」） */
+html { font-size: 18px; }
+html[data-font-size='small'] { font-size: 16px; }
+html[data-font-size='medium'] { font-size: 18px; }
+html[data-font-size='large'] { font-size: 20px; }

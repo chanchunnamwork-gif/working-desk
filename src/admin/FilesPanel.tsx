@@ -3,6 +3,21 @@ import * as api from './api.ts'
 import { useAction } from './useAction.ts'
 import { MaterialEditor, PlacementPicker, ReleasePicker, TypeSelect } from './MaterialFields.tsx'
 import { validatePlacements } from './validate.ts'
+import PageHeader from '../components/PageHeader.tsx'
+import {
+  CloudUpload,
+  Eye,
+  EyeOff,
+  FileCheck2,
+  FilePlus2,
+  FileText,
+  FolderOpen,
+  Paperclip,
+  Pencil,
+  RefreshCw,
+  Trash2,
+  Upload,
+} from 'lucide-react'
 import { errorMessage } from '../lib/errors.ts'
 import { MAX_FILE_BYTES, formatSize, titleFromFileName } from '../lib/files.ts'
 import { formatDateHK, formatHK, hkInputToISO, isReleased } from '../lib/time.ts'
@@ -37,6 +52,15 @@ const STATUS_LABEL: Record<Pending['status'], string> = {
   uploading: '上載中…',
   done: '✓ 已上載',
   error: '上載失敗',
+}
+
+function TypeIcon({ type }: { type: MaterialType }) {
+  const Icon = type === 'answer' ? FileCheck2 : type === 'note' ? FileText : Paperclip
+  return (
+    <span className={`file-icon type-${type}`} aria-hidden="true">
+      <Icon className="icon" />
+    </span>
+  )
 }
 
 function guessType(fileName: string): MaterialType {
@@ -169,8 +193,12 @@ export default function FilesPanel({ classes, topics, materials, reload, onGoToC
 
   return (
     <section aria-label="檔案">
+      <PageHeader eyebrow="Materials" title="檔案" subtitle="上載、修改和整理筆記及答案。" />
       <div className="card">
-        <h2>上載檔案</h2>
+        <h2 className="section-title">
+          <Upload className="icon" aria-hidden="true" />
+          上載檔案
+        </h2>
         <div
           className={dragOver ? 'dropzone over' : 'dropzone'}
           onDragOver={(e) => {
@@ -184,7 +212,11 @@ export default function FilesPanel({ classes, topics, materials, reload, onGoToC
             addFiles(e.dataTransfer.files)
           }}
         >
+          <span className="drop-icon" aria-hidden="true">
+            <CloudUpload className="icon" />
+          </span>
           <label className="button">
+            <FilePlus2 className="icon" aria-hidden="true" />
             選擇檔案
             <input
               type="file"
@@ -270,6 +302,7 @@ export default function FilesPanel({ classes, topics, materials, reload, onGoToC
             <div className="actions">
               {waitingCount > 0 && (
                 <button type="button" className="button" disabled={uploading} onClick={uploadAll}>
+                  <Upload className="icon" aria-hidden="true" />
                   {uploading ? '上載中…' : `上載 ${waitingCount} 個檔案`}
                 </button>
               )}
@@ -293,7 +326,13 @@ export default function FilesPanel({ classes, topics, materials, reload, onGoToC
       </div>
 
       <div className="card">
-        <h2>所有檔案</h2>
+        <div className="card-head">
+          <h2 className="section-title" style={{ margin: 0 }}>
+            <FolderOpen className="icon" aria-hidden="true" />
+            所有檔案
+          </h2>
+          <span className="badge info">{materials.length} 個</span>
+        </div>
         <div className="filters">
           <select
             value={classFilter}
@@ -362,6 +401,8 @@ export default function FilesPanel({ classes, topics, materials, reload, onGoToC
                   />
                 ) : (
                   <>
+                    <div className="material-head">
+                    <TypeIcon type={m.type} />
                     <div className="card-head">
                       <h3>{m.title}</h3>
                       <div className="badges">
@@ -371,6 +412,7 @@ export default function FilesPanel({ classes, topics, materials, reload, onGoToC
                           <span className="badge info">將於 {formatHK(m.release_at)} 公開</span>
                         )}
                       </div>
+                    </div>
                     </div>
                     <p className="small">
                       {m.material_placements.length > 0
@@ -384,6 +426,7 @@ export default function FilesPanel({ classes, topics, materials, reload, onGoToC
                     </p>
                     <div className="actions">
                       <button type="button" className="button small secondary" onClick={() => view(m)}>
+                        <Eye className="icon" aria-hidden="true" />
                         查看
                       </button>
                       <button
@@ -392,9 +435,11 @@ export default function FilesPanel({ classes, topics, materials, reload, onGoToC
                         disabled={busy}
                         onClick={() => setEditingId(m.id)}
                       >
+                        <Pencil className="icon" aria-hidden="true" />
                         編輯
                       </button>
                       <label className={busy ? 'button small secondary disabled' : 'button small secondary'}>
+                        <RefreshCw className="icon" aria-hidden="true" />
                         替換檔案
                         <input
                           type="file"
@@ -412,9 +457,11 @@ export default function FilesPanel({ classes, topics, materials, reload, onGoToC
                         disabled={busy}
                         onClick={() => void run(() => api.setMaterialVisible(m.id, !m.is_visible))}
                       >
+                        {m.is_visible ? <EyeOff className="icon" aria-hidden="true" /> : <Eye className="icon" aria-hidden="true" />}
                         {m.is_visible ? '隱藏' : '取消隱藏'}
                       </button>
                       <button type="button" className="button small danger" disabled={busy} onClick={() => remove(m)}>
+                        <Trash2 className="icon" aria-hidden="true" />
                         刪除
                       </button>
                     </div>

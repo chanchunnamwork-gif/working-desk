@@ -11,6 +11,9 @@ import {
 } from '../student/api.ts'
 import { deviceId, forget, getRemembered, remember } from '../student/remember.ts'
 import MaterialItem from '../student/MaterialItem.tsx'
+import PageHeader from '../components/PageHeader.tsx'
+import { academicYear } from '../lib/greeting.ts'
+import { BookMarked, ChevronLeft, CircleAlert, Eye, Info, LockKeyhole, LogIn } from 'lucide-react'
 
 interface ClassData {
   class: StudentClass
@@ -215,7 +218,8 @@ function ClassPage({ classId }: { classId: string }) {
     <main className="page">
       <div className="class-header">
         <Link to="/" className="back">
-          ← 所有班別
+          <ChevronLeft className="icon" aria-hidden="true" />
+          所有班別
         </Link>
         {phase.kind === 'ready' && otherClasses.length > 0 && (
           <select
@@ -237,34 +241,51 @@ function ClassPage({ classId }: { classId: string }) {
         )}
       </div>
 
-      {isPreview && phase.kind === 'ready' && (
-        <p className="notice">老師預覽：以下是學生看到的內容。</p>
-      )}
+      <PageHeader eyebrow={`Academic Year ${academicYear()}`} title={className ?? '班別'} />
 
-      <h1>{className ?? '班別'}</h1>
+      {isPreview && phase.kind === 'ready' && (
+        <div className="notice info">
+          <Eye className="icon" aria-hidden="true" />
+          <p>老師預覽：以下是學生看到的內容。</p>
+        </div>
+      )}
 
       {phase.kind === 'loading' && <p className="muted">載入中…</p>}
 
       {phase.kind === 'error' && (
         <div className="notice" role="alert">
-          <p>{phase.message}</p>
-          <button type="button" className="button small" onClick={() => window.location.reload()}>
-            再試一次
-          </button>
+          <CircleAlert className="icon" aria-hidden="true" />
+          <div className="notice-body">
+            <p>{phase.message}</p>
+            <button type="button" className="button small" onClick={() => window.location.reload()}>
+              再試一次
+            </button>
+          </div>
         </div>
       )}
 
       {phase.kind === 'password' &&
         (classMissing ? (
           <div className="notice" role="alert">
-            <p>找不到這個班別。</p>
-            <Link to="/" className="button small">
-              返回班別列表
-            </Link>
+            <CircleAlert className="icon" aria-hidden="true" />
+            <div className="notice-body">
+              <p>找不到這個班別。</p>
+              <Link to="/" className="button small">
+                返回班別列表
+              </Link>
+            </div>
           </div>
         ) : (
-          <form className="card password-form" onSubmit={submit}>
-            {phase.notice && <p className="notice small">{phase.notice}</p>}
+          <form className="card password-card password-form" onSubmit={submit}>
+            <span className="lock-icon" aria-hidden="true">
+              <LockKeyhole className="icon" />
+            </span>
+            {phase.notice && (
+              <div className="notice info small">
+                <Info className="icon" aria-hidden="true" />
+                <p>{phase.notice}</p>
+              </div>
+            )}
             <label className="field">
               <span>請輸入班別密碼</span>
               <div className="password-row">
@@ -295,6 +316,7 @@ function ClassPage({ classId }: { classId: string }) {
               </p>
             )}
             <button type="submit" className="button" disabled={busy}>
+              <LogIn className="icon" aria-hidden="true" />
               {busy ? '請稍候…' : '進入'}
             </button>
             <p className="muted small">同一部機輸入正確密碼後，30 日內不用再輸入。</p>
@@ -304,9 +326,10 @@ function ClassPage({ classId }: { classId: string }) {
       {phase.kind === 'ready' && (
         <>
           {linkError && (
-            <p className="notice" role="alert">
-              {linkError}
-            </p>
+            <div className="notice" role="alert">
+              <CircleAlert className="icon" aria-hidden="true" />
+              <p>{linkError}</p>
+            </div>
           )}
           <ClassContent data={phase.data} busy={busy} onOpen={open} />
           {!isPreview && (
@@ -340,8 +363,11 @@ function ClassContent({
   return (
     <>
       {sections.map(({ topic, items }) => (
-        <section key={topic.id} className="topic-section" aria-labelledby={`topic-${topic.id}`}>
-          <h2 id={`topic-${topic.id}`}>{topic.name}</h2>
+        <section key={topic.id} className="card topic-section" aria-labelledby={`topic-${topic.id}`}>
+          <h2 id={`topic-${topic.id}`}>
+            <BookMarked className="icon" aria-hidden="true" />
+            {topic.name}
+          </h2>
           <ul className="file-list">
             {items.map((m) => (
               <MaterialItem key={m.id} material={m} busy={busy} onOpen={onOpen} />

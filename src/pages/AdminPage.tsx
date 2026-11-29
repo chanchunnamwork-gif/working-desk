@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase.ts'
-import AdminDashboard from '../admin/AdminDashboard.tsx'
+import AdminShell from '../admin/AdminShell.tsx'
+import BrandMark from '../components/BrandMark.tsx'
+import { CircleAlert, LogIn } from 'lucide-react'
 
 type CheckResult = { userId: string; result: 'admin' | 'error' }
 
@@ -62,9 +64,12 @@ export default function AdminPage() {
 
   if (!supabase) {
     return (
-      <main className="page">
-        <h1>教師區</h1>
-        <p className="notice">網站未連接 Supabase：請在 GitHub 設定 VITE_SUPABASE_URL 和 VITE_SUPABASE_ANON_KEY。</p>
+      <main className="login-page">
+        <div className="card login-card">
+          <BrandMark large />
+          <h1>教師區</h1>
+          <p className="notice">網站未連接 Supabase：請在 GitHub 設定 VITE_SUPABASE_URL 和 VITE_SUPABASE_ANON_KEY。</p>
+        </div>
       </main>
     )
   }
@@ -78,31 +83,43 @@ export default function AdminPage() {
         : 'checking'
 
   if (status === 'admin' && session) {
-    return <AdminDashboard email={session.user.email ?? ''} onSignOut={signOut} />
+    const meta = session.user.user_metadata as { full_name?: unknown; name?: unknown } | undefined
+    const name = typeof meta?.full_name === 'string' ? meta.full_name : typeof meta?.name === 'string' ? meta.name : null
+    return <AdminShell email={session.user.email ?? ''} name={name} onSignOut={signOut} />
   }
 
   return (
-    <main className="page">
-      <h1>教師區</h1>
+    <main className="login-page">
+      <div className="card login-card">
+        <BrandMark large />
+        <h1>教師區</h1>
 
-      {status === 'loading' || status === 'checking' ? (
-        <p className="muted">檢查登入狀態中…</p>
-      ) : status === 'error' ? (
-        <>
-          <p className="notice">暫時未能確認權限，請稍後再試。</p>
-          <button type="button" className="button secondary" onClick={signOut}>登出</button>
-        </>
-      ) : (
-        <>
-          {deniedEmail && (
-            <p className="notice" role="alert">
-              沒有權限：{deniedEmail} 不能進入教師區，已自動登出。
-            </p>
-          )}
-          <p className="muted">只限老師使用。</p>
-          <button type="button" className="button" onClick={signIn}>用 Google 登入</button>
-        </>
-      )}
+        {status === 'loading' || status === 'checking' ? (
+          <p className="muted">檢查登入狀態中…</p>
+        ) : status === 'error' ? (
+          <>
+            <div className="notice" role="alert">
+              <CircleAlert className="icon" aria-hidden="true" />
+              <p>暫時未能確認權限，請稍後再試。</p>
+            </div>
+            <button type="button" className="button secondary" onClick={signOut}>登出</button>
+          </>
+        ) : (
+          <>
+            {deniedEmail && (
+              <div className="notice" role="alert">
+                <CircleAlert className="icon" aria-hidden="true" />
+                <p>沒有權限：{deniedEmail} 不能進入教師區，已自動登出。</p>
+              </div>
+            )}
+            <p className="muted">只限老師使用。</p>
+            <button type="button" className="button" onClick={signIn}>
+              <LogIn className="icon" aria-hidden="true" />
+              用 Google 登入
+            </button>
+          </>
+        )}
+      </div>
     </main>
   )
 }

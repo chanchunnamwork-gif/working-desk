@@ -1,0 +1,109 @@
+/* =====================================================================
+   學生區
+   ===================================================================== */
+
+/* 首頁：班別卡片 */
+.class-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 700px) { .class-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.class-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.class-link:hover { border-color: var(--primary-soft-border); box-shadow: var(--shadow-md); }
+.class-link:active { transform: scale(0.99); }
+.class-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.class-link-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.class-name { font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
+.class-link .chevron { color: var(--muted); }
+
+/* 班別頁面 */
+.class-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.back { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; text-decoration: none; min-height: 44px; }
+.back:hover { text-decoration: underline; }
+.switch-class { min-width: 0; max-width: 60vw; }
+
+.password-card { max-width: 460px; }
+.password-card .lock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.password-form { display: grid; gap: 10px; }
+.password-row { display: flex; gap: 8px; }
+.password-row input { flex: 1; min-width: 0; }
+
+.topic-section { padding: 0; overflow: hidden; }
+.topic-section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 20px;
+  font-size: 1.1rem;
+  background: var(--surface-tint);
+  border-bottom: 1px solid var(--border);
+}
+.topic-section > h2 svg { color: var(--primary); }
+.file-list { list-style: none; margin: 0; padding: 0 20px; }
+.file {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.file:last-child { border-bottom: 0; }
+.file-icon {
+  grid-row: span 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.file-icon.type-answer { background: var(--ok-soft); color: var(--ok); }
+.file-icon.type-other { background: var(--surface-sunken); color: var(--text-soft); }
+.file-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.file-title { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+.file p { margin: 0; }
+.file .actions { margin-top: 6px; }
+.file.locked .file-title { color: var(--muted); }
+.file.locked .file-icon { background: var(--surface-sunken); color: var(--muted); }
+.release-note { display: inline-flex; align-items: center; gap: 6px; color: var(--warn); font-weight: 600; font-size: 0.9rem; }
+
+.sign-out-here { margin-top: 24px; text-align: center; }

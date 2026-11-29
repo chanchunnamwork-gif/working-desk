@@ -1,0 +1,93 @@
+/* =====================================================================
+   教師區（班別與課題、檔案）
+   ===================================================================== */
+.subtle-link { color: var(--muted); }
+
+/* 班別卡片 */
+.class-card .card-head h2 { display: flex; align-items: center; gap: 10px; }
+.class-card .card-head h2 .class-icon { width: 36px; height: 36px; border-radius: 10px; }
+.topics { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px; }
+.topics h3 { margin-bottom: 8px; color: var(--text-soft); font-size: 0.95rem; }
+.topic-list { margin: 0 0 12px; padding: 0; list-style: none; counter-reset: topic; }
+.topic-list li {
+  counter-increment: topic;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+}
+.topic-name::before { content: counter(topic) '. '; color: var(--muted); font-weight: 600; }
+.topic-name { font-weight: 600; overflow-wrap: anywhere; }
+
+.inline-form { display: flex; flex-wrap: wrap; gap: 8px; }
+.inline-form input { flex: 1 1 200px; }
+
+.password { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.35rem; letter-spacing: 0.1em; }
+
+/* 上載 */
+.dropzone {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 28px 16px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-tint);
+  margin-bottom: 12px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.dropzone .drop-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.dropzone.over { border-color: var(--primary); background: var(--primary-soft); }
+.dropzone p { margin: 0; max-width: 520px; }
+
+.pending-list, .material-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.pending { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.pending-fields { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.pending-fields input { flex: 1 1 220px; }
+.pending.done .pending-file { color: var(--ok); }
+
+.placement-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 4px 0; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+.material { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.material:last-child { border-bottom: 0; }
+.material p { margin: 4px 0; }
+.material .actions { margin-top: 10px; }
+.material-head { display: flex; gap: 12px; align-items: flex-start; }
+.material-head .file-icon { flex: none; }
+.material-head .card-head { flex: 1; min-width: 0; margin-bottom: 0; }
+.material-head h3 { overflow-wrap: anywhere; }
+
+.editor { display: grid; gap: 4px; }
+
+/* 總覽 */
+.overview-grid { display: grid; gap: 16px; }
+@media (min-width: 1024px) { .overview-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+.upcoming-list { list-style: none; margin: 0; padding: 0; }
+.upcoming-list li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.upcoming-list li:last-child { border-bottom: 0; }
+.quick-actions { display: grid; gap: 8px; }
+.quick-actions .button { justify-content: flex-start; }
+
+/* 未登入：登入卡 */
+.login-page { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+.login-card { width: min(440px, 100%); text-align: center; }
+.login-card .brand { justify-content: center; margin-bottom: 8px; }
+.login-card .button { width: 100%; }

@@ -1,18 +1,25 @@
 <!doctype html>
-<html lang="zh-Hant-HK">
+<html lang="zh-Hant-HK" data-font-size="medium">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>教學平台</title>
+    <title>%SITE_NAME%</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- 「加入主畫面」：app 名稱、圖示，打開時不顯示瀏覽器網址列 -->
+    <!-- 「加入主畫面」：app 名稱、圖示，打開時不顯示瀏覽器網址列（manifest 由 src/config/site.ts 產生） -->
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#1f5f8b" />
+    <meta name="theme-color" content="%THEME_COLOR%" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="教學平台" />
+    <meta name="apple-mobile-web-app-title" content="%SITE_NAME%" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script>
+      // 盡早套用已儲存的字體大小，避免畫面跳動
+      try {
+        var s = localStorage.getItem('wd.fontSize.v1')
+        if (s === 'small' || s === 'medium' || s === 'large') document.documentElement.dataset.fontSize = s
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

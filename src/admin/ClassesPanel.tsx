@@ -2,6 +2,22 @@ import { useState, type FormEvent } from 'react'
 import * as api from './api.ts'
 import { useAction } from './useAction.ts'
 import { getPreviewToken } from '../student/api.ts'
+import PageHeader from '../components/PageHeader.tsx'
+import {
+  ArrowDown,
+  ArrowUp,
+  BookOpen,
+  Copy,
+  Eye,
+  EyeOff,
+  KeyRound,
+  MonitorSmartphone,
+  Pencil,
+  Plus,
+  Save,
+  Shuffle,
+  Trash2,
+} from 'lucide-react'
 import type { ClassRow, TopicRow } from '../types.ts'
 
 interface Props {
@@ -49,6 +65,11 @@ export default function ClassesPanel({ classes, topics, reload }: Props) {
 
   return (
     <section aria-label="班別與課題">
+      <PageHeader
+        eyebrow="Classes & Topics"
+        title="班別與課題"
+        subtitle="學生首頁只會列出已設定密碼而且未隱藏的班別。"
+      />
       {error && (
         <p className="notice" role="alert">
           {error}
@@ -81,6 +102,7 @@ export default function ClassesPanel({ classes, topics, reload }: Props) {
           />
         </label>
         <button type="submit" className="button" disabled={busy || !newName.trim()}>
+          <Plus className="icon" aria-hidden="true" />
           新增班別
         </button>
       </form>
@@ -193,9 +215,14 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
   }
 
   return (
-    <article className="card">
+    <article className="card class-card">
       <div className="card-head">
-        <h2>{cls.name}</h2>
+        <h2>
+          <span className="class-icon" aria-hidden="true">
+            <BookOpen className="icon" />
+          </span>
+          {cls.name}
+        </h2>
         <div className="badges">
           {!cls.is_visible && <span className="badge warn">已隱藏</span>}
           <span className={cls.has_password ? 'badge ok' : 'badge warn'}>
@@ -206,6 +233,7 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
 
       <div className="actions">
         <button type="button" className="button small secondary" disabled={busy} onClick={rename}>
+          <Pencil className="icon" aria-hidden="true" />
           改名
         </button>
         <button
@@ -217,9 +245,11 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
             setPwError(null)
           }}
         >
+          <KeyRound className="icon" aria-hidden="true" />
           {cls.has_password ? '重設密碼' : '設定密碼'}
         </button>
         <button type="button" className="button small secondary" disabled={busy} onClick={toggleVisible}>
+          {cls.is_visible ? <EyeOff className="icon" aria-hidden="true" /> : <Eye className="icon" aria-hidden="true" />}
           {cls.is_visible ? '隱藏班別' : '顯示班別'}
         </button>
         <button
@@ -229,7 +259,8 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
           onClick={() => onMove(-1)}
           aria-label={`把「${cls.name}」上移`}
         >
-          ↑ 上移
+          <ArrowUp className="icon" aria-hidden="true" />
+          上移
         </button>
         <button
           type="button"
@@ -238,12 +269,15 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
           onClick={() => onMove(1)}
           aria-label={`把「${cls.name}」下移`}
         >
-          ↓ 下移
+          <ArrowDown className="icon" aria-hidden="true" />
+          下移
         </button>
         <button type="button" className="button small secondary" onClick={preview}>
+          <MonitorSmartphone className="icon" aria-hidden="true" />
           以學生身份預覽
         </button>
         <button type="button" className="button small danger" disabled={busy} onClick={remove}>
+          <Trash2 className="icon" aria-hidden="true" />
           刪除
         </button>
       </div>
@@ -273,9 +307,11 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
           {pwError && <p className="error small">{pwError}</p>}
           <div className="actions">
             <button type="button" className="button small secondary" onClick={() => setPw(randomPassword())}>
+              <Shuffle className="icon" aria-hidden="true" />
               隨機產生
             </button>
             <button type="submit" className="button small" disabled={busy}>
+              <Save className="icon" aria-hidden="true" />
               儲存密碼
             </button>
             <button type="button" className="button small secondary" onClick={() => setPwOpen(false)}>
@@ -293,6 +329,7 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
           <p className="small">密碼只會顯示這一次，請記下或告訴學生。忘記了可以直接重設。</p>
           <div className="actions">
             <button type="button" className="button small secondary" onClick={copyPassword}>
+              <Copy className="icon" aria-hidden="true" />
               {copied ? '已複製' : '複製密碼'}
             </button>
             <button type="button" className="button small secondary" onClick={() => setShownPw(null)}>
@@ -313,6 +350,7 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
                 <span className="topic-name">{topic.name}</span>
                 <span className="actions">
                   <button type="button" className="button tiny secondary" disabled={busy} onClick={() => renameTopic(topic)}>
+                    <Pencil className="icon" aria-hidden="true" />
                     改名
                   </button>
                   <button
@@ -322,7 +360,7 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
                     onClick={() => moveTopic(index, -1)}
                     aria-label={`把課題「${topic.name}」上移`}
                   >
-                    ↑
+                    <ArrowUp className="icon" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -331,9 +369,10 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
                     onClick={() => moveTopic(index, 1)}
                     aria-label={`把課題「${topic.name}」下移`}
                   >
-                    ↓
+                    <ArrowDown className="icon" aria-hidden="true" />
                   </button>
                   <button type="button" className="button tiny danger" disabled={busy} onClick={() => removeTopic(topic)}>
+                    <Trash2 className="icon" aria-hidden="true" />
                     刪除
                   </button>
                 </span>
@@ -350,6 +389,7 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
             maxLength={80}
           />
           <button type="submit" className="button small" disabled={busy || !newTopic.trim()}>
+            <Plus className="icon" aria-hidden="true" />
             新增課題
           </button>
         </form>

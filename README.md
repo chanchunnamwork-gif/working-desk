@@ -20,6 +20,8 @@
 5. 同一部機輸入正確密碼後，30 日內不用再輸入。老師改了密碼，就要輸入新密碼。
 6. 連續輸錯 5 次密碼，要等 5 分鐘才可再試。
 
+頁首右上角的「A A A」可以把字體調大或調細，會記住在這部機。
+
 **加入主畫面（像 app 一樣打開）**
 
 - iPhone／iPad：用 Safari 打開網站 → 按「分享」按鈕 → 「加入主畫面」→「加入」
@@ -112,6 +114,33 @@
 
 ## 四、調整設定
 
+### 平台名稱、學校名稱、標誌、主色（`src/config/site.ts`）
+
+| 設定 | 用途 |
+|---|---|
+| `name` | 平台名稱（頁首、瀏覽器分頁標題、主畫面圖示名稱） |
+| `englishName` | 名稱下方的英文副名稱，例如「Teaching Hub」 |
+| `schoolName`、`schoolNameEn` | 學校中英文名稱（留空則不顯示） |
+| `schoolLogo` | 校徽圖片：把圖片放進 `public/`，填檔名（留空則不顯示） |
+| `logo` | 平台標誌圖片：放進 `public/`，填檔名（留空則用書本圖示） |
+| `themeColor`、`backgroundColor` | 瀏覽器頂部顏色、主畫面啟動畫面顏色 |
+
+全站顏色（主色深青綠、背景、邊框、深色模式）在 `src/styles/theme.css` 頂部，改 `--brand-*` 即可換主色。主畫面圖示在 `public/icons/` 和 `public/apple-touch-icon.png`。
+
+### 教師區工作選單（為之後加功能預備）
+
+1. 在 `src/config/site.ts` 的 `ADMIN_NAV` 加一項，例如 `{ path: 'todo', label: '待辦事項', icon: 'todo' }`。
+2. 在 `src/admin/AdminShell.tsx` 的 `NAV_ICONS` 為它選一個圖示（[lucide.dev/icons](https://lucide.dev/icons)），並在 `<Routes>` 加一條 `<Route path="todo" element={…} />`。
+
+### 每日一句
+
+在 `src/lib/quotes.ts` 加減句子，每天自動輪換（教師區總覽和學生首頁都會顯示）。
+
+### 版本號
+
+`package.json` 的 `version`，會顯示在頁尾和側邊選單底部；每次較大的更新可以加一。
+
+
 ### 輸錯次數、暫停時間、記住日數、下載連結時間
 
 在 `supabase/functions/student/index.ts` 頂部的 `CONFIG`：
@@ -164,9 +193,13 @@ insert into public.admins (email) values ('someone@gmail.com') on conflict do no
 ## 七、技術資料（給 Claude Code／開發者）
 
 - 網頁：Vite + React + TypeScript，`src/`
+  - `src/config/site.ts`：全站設定（名稱、學校、標誌、主色、工作選單）
+  - `src/styles/`：視覺主題（`theme.css` 顏色）、共用元件、版面、學生區、教師區樣式
+  - `src/components/`：共用元件（平台標誌、字體大小切換、頁面標題、問候卡、學生區版面）
   - `src/pages/`：學生首頁、班別頁面、教師區登入
-  - `src/admin/`：教師區（班別與課題、檔案）
+  - `src/admin/`：教師區（版面與工作選單、總覽、檔案、班別與課題）
   - `src/student/`：學生區與伺服器程式的溝通、記住通行證
+  - 字體：思源黑體（Noto Sans TC），隨網站一起發佈，不連到第三方網站；圖示：lucide-react
 - 伺服器程式：`supabase/functions/student/index.ts`（Deno，Supabase Edge Function）
 - 資料庫：`supabase/migrations/`
 - 部署：`.github/workflows/deploy.yml`（推送到 `main` 自動發佈到 GitHub Pages）
