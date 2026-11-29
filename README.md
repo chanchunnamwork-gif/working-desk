@@ -2,6 +2,10 @@
 
 學生用班別密碼查看和下載筆記及答案；老師用 Google 帳戶登入教師區上載檔案。
 
+- 網站：https://chanchunnamwork-gif.github.io/working-desk/
+- 教師區：https://chanchunnamwork-gif.github.io/working-desk/admin
+- 每次推送到 `main`，GitHub Actions 會自動建立並發佈網站（`.github/workflows/deploy.yml`）
+
 完整的中文使用說明（新增班別、上載檔案、改密碼、更新網站）會在開發第 10 步補上。
 
 ## 開發進度
@@ -13,7 +17,7 @@
 - [ ] 第 5 步：完成教師區
 - [ ] 第 6 步：Edge Functions
 - [ ] 第 7 步：完成學生區
-- [ ] 第 8 步：部署網站
+- [ ] 第 8 步：部署網站（GitHub Pages；自動部署已設定）
 - [ ] 第 9 步：驗收測試
 - [ ] 第 10 步：使用說明
 

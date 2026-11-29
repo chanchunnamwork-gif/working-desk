@@ -1,9 +1,109 @@
-// 教師區：之後會加入 Google 登入和管理功能（第 4、5 步）
+import { useEffect, useState } from 'react'
+import type { Session } from '@supabase/supabase-js'
+import { supabase } from '../lib/supabase.ts'
+
+type CheckResult = { userId: string; result: 'admin' | 'error' }
+
+// 教師區：Google 登入，並由資料庫確認是否在白名單內
 export default function AdminPage() {
+  const [ready, setReady] = useState(false)
+  const [session, setSession] = useState<Session | null>(null)
+  const [check, setCheck] = useState<CheckResult | null>(null)
+  const [deniedEmail, setDeniedEmail] = useState<string | null>(null)
+
+  // 讀取登入狀態，並在登入／登出時更新
+  useEffect(() => {
+    if (!supabase) return
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session)
+      setReady(true)
+    })
+    const { data } = supabase.auth.onAuthStateChange((_event, newSession) => {
+      setSession(newSession)
+    })
+    return () => data.subscription.unsubscribe()
+  }, [])
+
+  // 登入後，問資料庫這個帳戶是否管理員；不是就顯示「沒有權限」並自動登出
+  useEffect(() => {
+    if (!supabase || !session) return
+    let cancelled = false
+    const userId = session.user.id
+    supabase.rpc('is_admin').then(async ({ data, error }) => {
+      if (cancelled) return
+      if (error) {
+        setCheck({ userId, result: 'error' })
+      } else if (data === true) {
+        setDeniedEmail(null)
+        setCheck({ userId, result: 'admin' })
+      } else {
+        setDeniedEmail(session.user.email ?? '這個帳戶')
+        await supabase!.auth.signOut()
+      }
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [session])
+
+  async function signIn() {
+    if (!supabase) return
+    setDeniedEmail(null)
+    await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}admin` },
+    })
+  }
+
+  async function signOut() {
+    await supabase?.auth.signOut()
+  }
+
+  if (!supabase) {
+    return (
+      <main className="page">
+        <h1>教師區</h1>
+        <p className="notice">網站未連接 Supabase：請在 GitHub 設定 VITE_SUPABASE_URL 和 VITE_SUPABASE_ANON_KEY。</p>
+      </main>
+    )
+  }
+
+  const status = !ready
+    ? 'loading'
+    : !session
+      ? 'signed-out'
+      : check?.userId === session.user.id
+        ? check.result
+        : 'checking'
+
   return (
     <main className="page">
       <h1>教師區</h1>
-      <p className="placeholder">Google 登入和檔案管理會在第 4、5 步完成。</p>
+
+      {status === 'loading' || status === 'checking' ? (
+        <p className="muted">檢查登入狀態中…</p>
+      ) : status === 'admin' ? (
+        <>
+          <p>歡迎，{session?.user.email}。</p>
+          <p className="placeholder">班別、課題和檔案管理會在第 5 步完成。</p>
+          <button type="button" className="button secondary" onClick={signOut}>登出</button>
+        </>
+      ) : status === 'error' ? (
+        <>
+          <p className="notice">暫時未能確認權限，請稍後再試。</p>
+          <button type="button" className="button secondary" onClick={signOut}>登出</button>
+        </>
+      ) : (
+        <>
+          {deniedEmail && (
+            <p className="notice" role="alert">
+              沒有權限：{deniedEmail} 不能進入教師區，已自動登出。
+            </p>
+          )}
+          <p className="muted">只限老師使用。</p>
+          <button type="button" className="button" onClick={signIn}>用 Google 登入</button>
+        </>
+      )}
     </main>
   )
 }
