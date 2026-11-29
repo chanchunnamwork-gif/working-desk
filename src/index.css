@@ -1,0 +1,66 @@
+/* 手機優先：預設為手機排版，大螢幕再放寬 */
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --primary: #1f5f8b;
+  --primary-text: #ffffff;
+  --border: #dedede;
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161618;
+    --surface: #222225;
+    --text: #f2f2f2;
+    --muted: #a8a8ad;
+    --primary: #6fb3e0;
+    --primary-text: #0b1d2a;
+    --border: #3a3a3e;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; background: var(--bg); }
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 { font-size: 1.6rem; margin: 0 0 8px; }
+
+.muted { color: var(--muted); }
+
+.placeholder {
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+a { color: var(--primary); }
+
+.back { display: inline-block; margin-bottom: 16px; }
+
+.button {
+  display: inline-block;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-size: 1rem;
+  text-decoration: none;
+}
