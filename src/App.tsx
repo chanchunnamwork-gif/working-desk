@@ -1,6 +1,6 @@
 import { Route, Routes } from 'react-router'
 import StudentHome from './pages/StudentHome.tsx'
-import ClassPage from './pages/ClassPage.tsx'
+import ClassRoute from './pages/ClassPage.tsx'
 import AdminPage from './pages/AdminPage.tsx'
 import NotFound from './pages/NotFound.tsx'
 
@@ -12,7 +12,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<StudentHome />} />
-      <Route path="/class/:classId" element={<ClassPage />} />
+      <Route path="/class/:classId" element={<ClassRoute />} />
       <Route path="/admin/*" element={<AdminPage />} />
       <Route path="*" element={<NotFound />} />
     </Routes>

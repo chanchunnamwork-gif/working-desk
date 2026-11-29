@@ -15,8 +15,8 @@
 - [x] 第 3 步：建立 Supabase 項目（設定指令：`supabase/migrations/20261129120000_init.sql`）
 - [x] 第 4 步：設定 Google 登入
 - [x] 第 5 步：完成教師區（設定指令：`supabase/migrations/20261129130000_class_passwords.sql`）
-- [ ] 第 6 步：Edge Functions（設定指令：`supabase/migrations/20261129140000_student_functions.sql`；伺服器程式：`supabase/functions/student/index.ts`）
-- [ ] 第 7 步：完成學生區
+- [x] 第 6 步：Edge Functions（設定指令：`supabase/migrations/20261129140000_student_functions.sql`；伺服器程式：`supabase/functions/student/index.ts`）
+- [ ] 第 7 步：完成學生區（包括「加入主畫面」和老師預覽）
 - [ ] 第 8 步：部署網站（GitHub Pages；自動部署已設定）
 - [ ] 第 9 步：驗收測試
 - [ ] 第 10 步：使用說明

@@ -264,3 +264,55 @@ input:not([type="checkbox"]):not([type="radio"]), select {
   font-size: 1.3rem;
   letter-spacing: 0.08em;
 }
+
+/* ---------- 學生區 ---------- */
+.class-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.class-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.15rem;
+}
+.class-link:active { background: var(--bg); }
+.class-name { flex: 1; font-weight: 600; }
+.chevron { color: var(--muted); font-size: 1.6rem; line-height: 1; }
+
+.class-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.class-header .back { margin-bottom: 0; }
+.switch-class { min-width: 0; }
+
+.password-form { display: grid; gap: 8px; }
+.password-row { display: flex; gap: 8px; }
+.password-row input { flex: 1; min-width: 0; }
+
+.topic-section { margin-top: 24px; }
+.topic-section h2 {
+  font-size: 1.2rem;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--border);
+}
+.file-list { list-style: none; margin: 0; padding: 0; }
+.file { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.file:last-child { border-bottom: 0; }
+.file p { margin: 4px 0; }
+.file .actions { margin-top: 8px; }
+.file-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.file-title { font-weight: 600; font-size: 1.05rem; }
+.file.locked { opacity: 0.55; }
+.file.locked .file-title { color: var(--muted); }
+
+.sign-out-here { margin-top: 32px; text-align: center; }

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import * as api from './api.ts'
 import { useAction } from './useAction.ts'
+import { getPreviewToken } from '../student/api.ts'
 import type { ClassRow, TopicRow } from '../types.ts'
 
 interface Props {
@@ -104,6 +105,22 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
   const [shownPw, setShownPw] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [newTopic, setNewTopic] = useState('')
+  const [previewError, setPreviewError] = useState<string | null>(null)
+
+  // 以學生身份預覽：在新分頁打開學生看到的班別頁面
+  async function preview() {
+    setPreviewError(null)
+    const win = window.open('', '_blank')
+    const r = await getPreviewToken(cls.id)
+    if (!r.ok) {
+      win?.close()
+      setPreviewError(r.message)
+      return
+    }
+    const url = `${window.location.origin}${import.meta.env.BASE_URL}class/${cls.id}#preview=${encodeURIComponent(r.token)}`
+    if (win) win.location.href = url
+    else window.location.assign(url)
+  }
 
   function rename() {
     const name = window.prompt('新的班別名稱', cls.name)?.trim()
@@ -223,10 +240,19 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
         >
           ↓ 下移
         </button>
+        <button type="button" className="button small secondary" onClick={preview}>
+          以學生身份預覽
+        </button>
         <button type="button" className="button small danger" disabled={busy} onClick={remove}>
           刪除
         </button>
       </div>
+
+      {previewError && (
+        <p className="error small" role="alert">
+          {previewError}
+        </p>
+      )}
 
       {pwOpen && (
         <form className="subcard" onSubmit={savePassword}>
