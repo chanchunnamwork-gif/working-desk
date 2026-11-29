@@ -13,8 +13,8 @@
 - [x] 第 1 步：解釋架構、列出帳戶
 - [x] 第 2 步：建立項目骨架
 - [x] 第 3 步：建立 Supabase 項目（設定指令：`supabase/migrations/20261129120000_init.sql`）
-- [ ] 第 4 步：設定 Google 登入
-- [ ] 第 5 步：完成教師區
+- [x] 第 4 步：設定 Google 登入
+- [ ] 第 5 步：完成教師區（設定指令：`supabase/migrations/20261129130000_class_passwords.sql`）
 - [ ] 第 6 步：Edge Functions
 - [ ] 第 7 步：完成學生區
 - [ ] 第 8 步：部署網站（GitHub Pages；自動部署已設定）

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase.ts'
+import AdminDashboard from '../admin/AdminDashboard.tsx'
 
 type CheckResult = { userId: string; result: 'admin' | 'error' }
 
@@ -76,18 +77,16 @@ export default function AdminPage() {
         ? check.result
         : 'checking'
 
+  if (status === 'admin' && session) {
+    return <AdminDashboard email={session.user.email ?? ''} onSignOut={signOut} />
+  }
+
   return (
     <main className="page">
       <h1>教師區</h1>
 
       {status === 'loading' || status === 'checking' ? (
         <p className="muted">檢查登入狀態中…</p>
-      ) : status === 'admin' ? (
-        <>
-          <p>歡迎，{session?.user.email}。</p>
-          <p className="placeholder">班別、課題和檔案管理會在第 5 步完成。</p>
-          <button type="button" className="button secondary" onClick={signOut}>登出</button>
-        </>
       ) : status === 'error' ? (
         <>
           <p className="notice">暫時未能確認權限，請稍後再試。</p>
