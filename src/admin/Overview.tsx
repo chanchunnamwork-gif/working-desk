@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import {
   BookMarked,
-  Clock,
+  Hourglass,
   ExternalLink,
   FileText,
   Link2,
@@ -80,13 +80,13 @@ export default function Overview({ name, classes, topics, materials }: Props) {
         <Stat icon={Users} label="班別" value={classes.length} note={hiddenClasses ? `${hiddenClasses} 個已隱藏` : '全部顯示中'} />
         <Stat icon={BookMarked} label="課題" value={topics.length} />
         <Stat icon={FileText} label="檔案" value={materials.length} note={hiddenFiles ? `${hiddenFiles} 個已隱藏` : undefined} />
-        <Stat icon={Clock} label="即將公開" value={upcoming.length} />
+        <Stat icon={Hourglass} label="即將公開" value={upcoming.length} />
       </div>
 
       <div className="overview-grid">
         <section className="card" aria-labelledby="upcoming-title">
           <h2 className="section-title" id="upcoming-title">
-            <Clock className="icon" aria-hidden="true" />
+            <Hourglass className="icon" aria-hidden="true" />
             即將公開
           </h2>
           {upcoming.length === 0 ? (
@@ -100,7 +100,7 @@ export default function Overview({ name, classes, topics, materials }: Props) {
                     {m.material_placements.map((p) => classNames.get(p.class_id) ?? '?').join('、') || '未放到任何班別'}
                   </span>
                   <span className="release-note">
-                    <Clock className="icon" aria-hidden="true" />
+                    <Hourglass className="icon" aria-hidden="true" />
                     {formatHK(m.release_at as string)} 公開
                   </span>
                 </li>

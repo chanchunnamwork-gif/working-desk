@@ -28,12 +28,12 @@
   flex: none;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
-  background: var(--primary-soft);
-  color: var(--primary);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .class-link-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.class-name { font-weight: 700; font-size: 1.1rem; overflow-wrap: anywhere; }
+.class-name { font-family: var(--font-serif); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.04em; overflow-wrap: anywhere; }
 .class-link .chevron { color: var(--muted); }
 
 /* 班別頁面 */
@@ -55,9 +55,9 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: 14px;
-  background: var(--primary-soft);
-  color: var(--primary);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
   margin-bottom: 8px;
 }
 .password-form { display: grid; gap: 10px; }
@@ -75,7 +75,7 @@
   background: var(--surface-tint);
   border-bottom: 1px solid var(--border);
 }
-.topic-section > h2 svg { color: var(--primary); }
+.topic-section > h2 svg { color: var(--accent); }
 .file-list { list-style: none; margin: 0; padding: 0 20px; }
 .file {
   display: grid;

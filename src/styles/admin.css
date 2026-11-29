@@ -89,5 +89,8 @@
 /* 未登入：登入卡 */
 .login-page { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
 .login-card { width: min(440px, 100%); text-align: center; }
-.login-card .brand { justify-content: center; margin-bottom: 8px; }
+.login-card { position: relative; overflow: hidden; padding-top: 36px; }
+.login-card::before { content: ''; position: absolute; top: 12px; left: 16px; right: 16px; height: 11px; background: var(--meander) repeat-x left center; opacity: 0.4; }
+.login-card .seal { margin: 8px auto 16px; }
+.login-card .tagline-inline { font-family: var(--font-serif); letter-spacing: 0.3em; color: var(--muted); margin-bottom: 16px; }
 .login-card .button { width: 100%; }

@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import '@fontsource-variable/noto-sans-tc'
+import '@fontsource-variable/noto-serif-tc'
 import './index.css'
 import App from './App.tsx'
 

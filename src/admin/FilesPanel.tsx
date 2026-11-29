@@ -10,7 +10,7 @@ import {
   EyeOff,
   FileCheck2,
   FilePlus2,
-  FileText,
+  ScrollText,
   FolderOpen,
   Paperclip,
   Pencil,
@@ -55,7 +55,7 @@ const STATUS_LABEL: Record<Pending['status'], string> = {
 }
 
 function TypeIcon({ type }: { type: MaterialType }) {
-  const Icon = type === 'answer' ? FileCheck2 : type === 'note' ? FileText : Paperclip
+  const Icon = type === 'answer' ? FileCheck2 : type === 'note' ? ScrollText : Paperclip
   return (
     <span className={`file-icon type-${type}`} aria-hidden="true">
       <Icon className="icon" />
@@ -193,7 +193,7 @@ export default function FilesPanel({ classes, topics, materials, reload, onGoToC
 
   return (
     <section aria-label="檔案">
-      <PageHeader eyebrow="Materials" title="檔案" subtitle="上載、修改和整理筆記及答案。" />
+      <PageHeader eyebrow="教材管理" title="檔案" subtitle="上載、修改和整理筆記及答案。" />
       <div className="card">
         <h2 className="section-title">
           <Upload className="icon" aria-hidden="true" />

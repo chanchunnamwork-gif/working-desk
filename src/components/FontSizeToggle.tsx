@@ -6,7 +6,7 @@ const OPTIONS: { value: FontSize; label: string }[] = [
   { value: 'large', label: '大' },
 ]
 
-/** 字體大小切換（A A A） */
+/** 字體大小切換：三個大小不同的「字」 */
 export default function FontSizeToggle() {
   const [size, setSize] = useFontSize()
   return (
@@ -24,7 +24,7 @@ export default function FontSizeToggle() {
             aria-label={`${o.label}字體`}
             onClick={() => setSize(o.value)}
           >
-            A
+            字
           </button>
         ))}
       </span>

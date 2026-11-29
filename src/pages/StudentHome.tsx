@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { BookOpen, ChevronRight, CircleAlert, LayoutGrid } from 'lucide-react'
+import { ChevronRight, CircleAlert, Landmark, Library } from 'lucide-react'
 import GreetingHero from '../components/GreetingHero.tsx'
 import { SITE } from '../config/site.ts'
 import { timeGreeting } from '../lib/greeting.ts'
@@ -39,7 +39,7 @@ export default function StudentHome() {
       <GreetingHero title={`${timeGreeting()}！`} subtitle={`歡迎來到${SITE.name}，請選擇你的班別。`} />
 
       <h2 className="section-title">
-        <LayoutGrid className="icon" aria-hidden="true" />
+        <Library className="icon" aria-hidden="true" />
         班別
       </h2>
 
@@ -63,7 +63,7 @@ export default function StudentHome() {
             <li key={c.id}>
               <Link className="class-link" to={`/class/${c.id}`} state={{ name: c.name }}>
                 <span className="class-icon" aria-hidden="true">
-                  <BookOpen className="icon" />
+                  <Landmark className="icon" />
                 </span>
                 <span className="class-link-text">
                   <span className="class-name">{c.name}</span>

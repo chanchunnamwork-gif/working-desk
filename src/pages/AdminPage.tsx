@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../lib/supabase.ts'
 import AdminShell from '../admin/AdminShell.tsx'
-import BrandMark from '../components/BrandMark.tsx'
+import Seal from '../components/Seal.tsx'
+import { SITE } from '../config/site.ts'
 import { CircleAlert, LogIn } from 'lucide-react'
 
 type CheckResult = { userId: string; result: 'admin' | 'error' }
@@ -66,8 +67,9 @@ export default function AdminPage() {
     return (
       <main className="login-page">
         <div className="card login-card">
-          <BrandMark large />
+          <Seal large />
           <h1>教師區</h1>
+          <p className="tagline-inline">{SITE.name}</p>
           <p className="notice">網站未連接 Supabase：請在 GitHub 設定 VITE_SUPABASE_URL 和 VITE_SUPABASE_ANON_KEY。</p>
         </div>
       </main>
@@ -91,8 +93,9 @@ export default function AdminPage() {
   return (
     <main className="login-page">
       <div className="card login-card">
-        <BrandMark large />
+        <Seal large />
         <h1>教師區</h1>
+        <p className="tagline-inline">{SITE.name}</p>
 
         {status === 'loading' || status === 'checking' ? (
           <p className="muted">檢查登入狀態中…</p>

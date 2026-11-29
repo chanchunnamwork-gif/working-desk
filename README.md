@@ -20,7 +20,7 @@
 5. 同一部機輸入正確密碼後，30 日內不用再輸入。老師改了密碼，就要輸入新密碼。
 6. 連續輸錯 5 次密碼，要等 5 分鐘才可再試。
 
-頁首右上角的「A A A」可以把字體調大或調細，會記住在這部機。
+頁首右上角三個大小不同的「字」可以把字體調大或調細，會記住在這部機。
 
 **加入主畫面（像 app 一樣打開）**
 
@@ -114,18 +114,25 @@
 
 ## 四、調整設定
 
-### 平台名稱、學校名稱、標誌、主色（`src/config/site.ts`）
+### 平台名稱、印章、題字（`src/config/site.ts`）
 
-| 設定 | 用途 |
-|---|---|
-| `name` | 平台名稱（頁首、瀏覽器分頁標題、主畫面圖示名稱） |
-| `englishName` | 名稱下方的英文副名稱，例如「Teaching Hub」 |
-| `schoolName`、`schoolNameEn` | 學校中英文名稱（留空則不顯示） |
-| `schoolLogo` | 校徽圖片：把圖片放進 `public/`，填檔名（留空則不顯示） |
-| `logo` | 平台標誌圖片：放進 `public/`，填檔名（留空則用書本圖示） |
-| `themeColor`、`backgroundColor` | 瀏覽器頂部顏色、主畫面啟動畫面顏色 |
+| 設定 | 現時 | 用途 |
+|---|---|---|
+| `name` | 教學平台 | 平台名稱（頁首、瀏覽器分頁標題、主畫面圖示名稱） |
+| `seal` | 史 | 頁首朱砂印章上的字 |
+| `tagline` | 以史為鑑 | 問候卡旁的直書題字（電腦和 iPad 橫放時顯示；留空則不顯示） |
+| `themeColor`、`backgroundColor` | 黛藍、宣紙色 | 瀏覽器頂部顏色、主畫面啟動畫面顏色 |
 
-全站顏色（主色深青綠、背景、邊框、深色模式）在 `src/styles/theme.css` 頂部，改 `--brand-*` 即可換主色。主畫面圖示在 `public/icons/` 和 `public/apple-touch-icon.png`。
+> 瀏覽器分頁圖示和主畫面圖示（`public/favicon.svg`、`public/icons/`、`public/apple-touch-icon.png`）是預先畫好的「史」字印章；改了 `seal` 後，請 Claude Code 重新產生這些圖示。
+
+### 視覺風格「史冊」（`src/styles/theme.css`）
+
+- **配色**：宣紙底、墨色字；**黛藍**（按鈕、選單）；**朱砂**（印章、標題直條、小標題）；**松綠**（答案）；**赭黃**（提示）
+- **字體**：標題用思源宋體（書卷感），內文用思源黑體（易讀）
+- **裝飾**：問候卡的水墨山水和回紋、宣紙紋理、農曆干支日期
+- **深色模式**：跟隨裝置設定自動切換（夜讀配色）
+
+所有顏色都在 `theme.css` 頂部，改一個數值即全站更新。
 
 ### 教師區工作選單（為之後加功能預備）
 
@@ -193,13 +200,13 @@ insert into public.admins (email) values ('someone@gmail.com') on conflict do no
 ## 七、技術資料（給 Claude Code／開發者）
 
 - 網頁：Vite + React + TypeScript，`src/`
-  - `src/config/site.ts`：全站設定（名稱、學校、標誌、主色、工作選單）
+  - `src/config/site.ts`：全站設定（名稱、印章字、題字、主色、工作選單）
   - `src/styles/`：視覺主題（`theme.css` 顏色）、共用元件、版面、學生區、教師區樣式
-  - `src/components/`：共用元件（平台標誌、字體大小切換、頁面標題、問候卡、學生區版面）
+  - `src/components/`：共用元件（朱砂印章、平台標誌、字體大小切換、頁面標題、問候卡、學生區版面）
   - `src/pages/`：學生首頁、班別頁面、教師區登入
   - `src/admin/`：教師區（版面與工作選單、總覽、檔案、班別與課題）
   - `src/student/`：學生區與伺服器程式的溝通、記住通行證
-  - 字體：思源黑體（Noto Sans TC），隨網站一起發佈，不連到第三方網站；圖示：lucide-react
+  - 字體：思源宋體（標題）、思源黑體（內文），隨網站一起發佈，不連到第三方網站；圖示：lucide-react
 - 伺服器程式：`supabase/functions/student/index.ts`（Deno，Supabase Edge Function）
 - 資料庫：`supabase/migrations/`
 - 部署：`.github/workflows/deploy.yml`（推送到 `main` 自動發佈到 GitHub Pages）

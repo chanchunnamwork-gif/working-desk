@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react'
 import { SITE } from '../config/site.ts'
-import { fullDateHK } from '../lib/greeting.ts'
+import { fullDateHK, lunarDateHK } from '../lib/greeting.ts'
 import { quoteOfTheDay } from '../lib/quotes.ts'
-import BrandMark from './BrandMark.tsx'
-import SchoolBadge from './SchoolBadge.tsx'
+import Seal from './Seal.tsx'
 
 interface Props {
   title: ReactNode
@@ -11,18 +10,19 @@ interface Props {
   children?: ReactNode
 }
 
-/** 問候卡：日期、問候、每日一句；大螢幕右邊顯示平台標誌 */
+/** 問候卡：日期（連農曆）、問候、每日一句；大螢幕右邊有直書題字和印章 */
 export default function GreetingHero({ title, subtitle, children }: Props) {
   const quote = quoteOfTheDay()
+  const lunar = lunarDateHK()
   return (
     <section className="hero" aria-label="問候">
       <div>
         <span className="eyebrow">
           <span className="nowrap">{fullDateHK()}</span>
-          {SITE.englishName && (
+          {lunar && (
             <>
-              {' · '}
-              <span className="nowrap">{SITE.englishName}</span>
+              {'　'}
+              <span className="nowrap">農曆{lunar}</span>
             </>
           )}
         </span>
@@ -35,8 +35,8 @@ export default function GreetingHero({ title, subtitle, children }: Props) {
         {children}
       </div>
       <div className="hero-aside" aria-hidden="true">
-        <BrandMark large />
-        <SchoolBadge />
+        {SITE.tagline && <span className="tagline">{SITE.tagline}</span>}
+        <Seal large />
       </div>
     </section>
   )

@@ -23,10 +23,42 @@ export function timeGreeting(date = new Date()): string {
   return '晚上好'
 }
 
-/** 例如「2026年11月29日星期日」 */
+/** 例如「2026年11月29日 星期日」 */
 export function fullDateHK(date = new Date()): string {
   const p = partsOf(date)
-  return `${p.year}年${p.month}月${p.day}日${p.weekday}`
+  return `${p.year}年${p.month}月${p.day}日 ${p.weekday}`
+}
+
+const lunarParts = new Intl.DateTimeFormat('zh-HK-u-ca-chinese', {
+  timeZone: HK,
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+})
+
+const LUNAR_DAY = ['初', '十', '廿', '三']
+const DIGIT = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十']
+
+function lunarDayName(day: number): string {
+  if (day === 10) return '初十'
+  if (day === 20) return '二十'
+  if (day === 30) return '三十'
+  return `${LUNAR_DAY[Math.floor(day / 10)]}${DIGIT[day % 10]}`
+}
+
+/** 農曆干支日期，例如「丙午年十月廿一」；瀏覽器不支援時回傳空字串 */
+export function lunarDateHK(date = new Date()): string {
+  try {
+    const p = Object.fromEntries(lunarParts.formatToParts(date).map((x) => [x.type, x.value]))
+    const day = Number(p.day)
+    if (!p.yearName || !p.month || !day) return ''
+    // 不同瀏覽器的干支可能已帶「年」字，先去掉再加，避免「丙午年年」
+    const year = p.yearName.replace(/年$/, '')
+    const month = p.month.endsWith('月') ? p.month : `${p.month}月`
+    return `${year}年${month}${lunarDayName(day)}`
+  } catch {
+    return ''
+  }
 }
 
 /** 香港學年（9 月開始），例如「2026-27」 */

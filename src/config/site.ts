@@ -5,20 +5,14 @@
 export const SITE = {
   /** 平台名稱：頁首、瀏覽器分頁標題、主畫面圖示名稱 */
   name: '教學平台',
-  /** 頁首名稱下方的英文副名稱（留空則不顯示） */
-  englishName: 'Teaching Hub',
-  /** 學校名稱（留空則不顯示） */
-  schoolName: '',
-  /** 學校英文名稱（留空則不顯示） */
-  schoolNameEn: '',
-  /** 校徽圖片：放在 public/ 資料夾，填檔名，例如 'school-crest.png'（留空則不顯示） */
-  schoolLogo: '',
-  /** 平台標誌圖片：放在 public/ 資料夾（留空則用預設的書本圖示） */
-  logo: '',
+  /** 印章上的字（頁首標誌）；瀏覽器和主畫面圖示在 public/，改字後要重新產生 */
+  seal: '史',
+  /** 問候卡旁的直書題字（留空則不顯示） */
+  tagline: '以史為鑑',
   /** 主色：瀏覽器頂部顏色、主畫面啟動畫面 */
-  themeColor: '#1d625d',
-  /** 主畫面啟動畫面背景色 */
-  backgroundColor: '#f3f8f7',
+  themeColor: '#2e3f5c',
+  /** 主畫面啟動畫面背景色（宣紙色） */
+  backgroundColor: '#f4eee2',
 } as const
 
 /** 教師區工作選單；之後加新功能（例如待辦事項、日曆），在這裏加一項 */

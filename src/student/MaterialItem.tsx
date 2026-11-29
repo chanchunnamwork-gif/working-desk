@@ -1,4 +1,4 @@
-import { Clock, Download, Eye, FileCheck2, FileText, Paperclip } from 'lucide-react'
+import { Clock, Download, Eye, FileCheck2, Paperclip, ScrollText } from 'lucide-react'
 import { formatSize } from '../lib/files.ts'
 import { formatDateHK, formatHK } from '../lib/time.ts'
 import { TYPE_LABEL, type MaterialType } from '../types.ts'
@@ -12,7 +12,7 @@ interface Props {
 }
 
 function TypeIcon({ type }: { type: MaterialType }) {
-  const Icon = type === 'answer' ? FileCheck2 : type === 'note' ? FileText : Paperclip
+  const Icon = type === 'answer' ? FileCheck2 : type === 'note' ? ScrollText : Paperclip
   return (
     <span className={`file-icon type-${type}`} aria-hidden="true">
       <Icon className="icon" />

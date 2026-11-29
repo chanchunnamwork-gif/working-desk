@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router'
-import { ChevronRight, FolderOpen, LayoutDashboard, LogOut, Users, type LucideIcon } from 'lucide-react'
+import { ChevronRight, Compass, LogOut, ScrollText, Users, type LucideIcon } from 'lucide-react'
 import * as api from './api.ts'
 import { errorMessage } from '../lib/errors.ts'
 import { academicYear } from '../lib/greeting.ts'
@@ -8,15 +8,14 @@ import { ADMIN_NAV, SITE, type AdminNavIcon } from '../config/site.ts'
 import type { ClassRow, MaterialRow, TopicRow } from '../types.ts'
 import BrandMark from '../components/BrandMark.tsx'
 import FontSizeToggle from '../components/FontSizeToggle.tsx'
-import SchoolBadge from '../components/SchoolBadge.tsx'
 import Overview from './Overview.tsx'
 import ClassesPanel from './ClassesPanel.tsx'
 import FilesPanel from './FilesPanel.tsx'
 
 // 工作選單的圖示；新增選單項目時在這裏加對應圖示
 const NAV_ICONS: Record<AdminNavIcon, LucideIcon> = {
-  overview: LayoutDashboard,
-  files: FolderOpen,
+  overview: Compass,
+  files: ScrollText,
   classes: Users,
 }
 
@@ -122,8 +121,8 @@ export default function AdminShell({ email, name, onSignOut }: Props) {
           <NavLinks />
         </nav>
         <div className="sidebar-footer">
-          <span>{SITE.schoolName || SITE.name}</span>
-          <span>Ver {__APP_VERSION__}</span>
+          <span>{SITE.name}</span>
+          <span>版本 {__APP_VERSION__}</span>
         </div>
       </aside>
 
@@ -139,7 +138,6 @@ export default function AdminShell({ email, name, onSignOut }: Props) {
           </nav>
           <div className="topbar-tools">
             <FontSizeToggle />
-            <SchoolBadge />
             <span className="topbar-user" title={email}>
               {name ?? email}
             </span>

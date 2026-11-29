@@ -6,7 +6,7 @@ import PageHeader from '../components/PageHeader.tsx'
 import {
   ArrowDown,
   ArrowUp,
-  BookOpen,
+  Landmark,
   Copy,
   Eye,
   EyeOff,
@@ -66,7 +66,7 @@ export default function ClassesPanel({ classes, topics, reload }: Props) {
   return (
     <section aria-label="班別與課題">
       <PageHeader
-        eyebrow="Classes & Topics"
+        eyebrow="班務設定"
         title="班別與課題"
         subtitle="學生首頁只會列出已設定密碼而且未隱藏的班別。"
       />
@@ -219,7 +219,7 @@ function ClassCard({ cls, topics, isFirst, isLast, busy, run, onMove }: CardProp
       <div className="card-head">
         <h2>
           <span className="class-icon" aria-hidden="true">
-            <BookOpen className="icon" />
+            <Landmark className="icon" />
           </span>
           {cls.name}
         </h2>

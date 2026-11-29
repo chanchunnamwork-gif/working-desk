@@ -13,7 +13,7 @@ import { deviceId, forget, getRemembered, remember } from '../student/remember.t
 import MaterialItem from '../student/MaterialItem.tsx'
 import PageHeader from '../components/PageHeader.tsx'
 import { academicYear } from '../lib/greeting.ts'
-import { BookMarked, ChevronLeft, CircleAlert, Eye, Info, LockKeyhole, LogIn } from 'lucide-react'
+import { ScrollText, ChevronLeft, CircleAlert, Eye, Info, LockKeyhole, LogIn } from 'lucide-react'
 
 interface ClassData {
   class: StudentClass
@@ -241,7 +241,7 @@ function ClassPage({ classId }: { classId: string }) {
         )}
       </div>
 
-      <PageHeader eyebrow={`Academic Year ${academicYear()}`} title={className ?? '班別'} />
+      <PageHeader eyebrow={`${academicYear()} 學年`} title={className ?? '班別'} />
 
       {isPreview && phase.kind === 'ready' && (
         <div className="notice info">
@@ -365,7 +365,7 @@ function ClassContent({
       {sections.map(({ topic, items }) => (
         <section key={topic.id} className="card topic-section" aria-labelledby={`topic-${topic.id}`}>
           <h2 id={`topic-${topic.id}`}>
-            <BookMarked className="icon" aria-hidden="true" />
+            <ScrollText className="icon" aria-hidden="true" />
             {topic.name}
           </h2>
           <ul className="file-list">
