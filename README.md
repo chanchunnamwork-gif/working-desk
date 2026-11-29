@@ -8,7 +8,7 @@
 
 - [x] 第 1 步：解釋架構、列出帳戶
 - [x] 第 2 步：建立項目骨架
-- [ ] 第 3 步：建立 Supabase 項目（設定指令：`supabase/migrations/20261129120000_init.sql`）
+- [x] 第 3 步：建立 Supabase 項目（設定指令：`supabase/migrations/20261129120000_init.sql`）
 - [ ] 第 4 步：設定 Google 登入
 - [ ] 第 5 步：完成教師區
 - [ ] 第 6 步：Edge Functions
