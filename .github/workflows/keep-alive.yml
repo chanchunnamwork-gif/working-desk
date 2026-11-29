@@ -1,0 +1,23 @@
+# 每 3 日訪問一次伺服器，避免 Supabase 免費版因一星期沒有活動而自動暫停（例如長假期間）
+name: 保持 Supabase 運作
+
+on:
+  schedule:
+    - cron: '17 3 */3 * *' # 每 3 日，香港時間上午 11:17
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 訪問學生區伺服器程式
+        env:
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+        run: |
+          ORIGIN=$(echo "$SUPABASE_URL" | sed -E 's#^(https://[^/]+).*#\1#')
+          curl -fsS --retry 3 -X POST "$ORIGIN/functions/v1/student" \
+            -H 'content-type: application/json' \
+            -d '{"action":"classes"}' > /dev/null
+          echo "Supabase 正常運作"
