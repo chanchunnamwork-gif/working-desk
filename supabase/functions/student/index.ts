@@ -195,13 +195,15 @@ export function createHandler(deps: Deps) {
     const password = body.password
     if (typeof classId !== 'string' || !UUID.test(classId)) return fail('no_class', '找不到這個班別')
     if (typeof password !== 'string' || password.length > 200) return fail('wrong_password', '密碼不正確')
-    const device = typeof body.deviceId === 'string' && DEVICE.test(body.deviceId) ? body.deviceId : 'none'
+    const device = typeof body.deviceId === 'string' && DEVICE.test(body.deviceId) ? body.deviceId : null
     const ip = clientIp(req)
     const key = await hashKey
+    // 「同一部機」以裝置識別碼計算（轉換 Wi-Fi／流動數據也不會重新計算）；沒有識別碼才用 IP
+    const source = device ? `device|${device}` : `ip|${ip}`
     const result = await rpc<Record<string, unknown>>(deps.db, 'student_login', {
       p_class_id: classId,
       p_password: password,
-      p_source_hash: await hmacHex(key, `${ip}|${device}`),
+      p_source_hash: await hmacHex(key, source),
       p_ip_hash: await hmacHex(key, ip),
       p_max_failures: CONFIG.maxFailures,
       p_lock_minutes: CONFIG.lockMinutes,
